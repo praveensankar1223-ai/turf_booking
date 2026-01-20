@@ -70,6 +70,7 @@ function BookTurf() {
         date: '',
         timeSlot: '',
         duration: '1'
+
       });
       
       setTimeout(() => setMessage({ type: '', text: '' }), 1000);
@@ -79,7 +80,7 @@ function BookTurf() {
   };
 
   if (loading) {
-    return <div className="loading">Loading turfs...</div>;
+    return <div className="loading">Loading turfs....</div>;
   }
 
   return (
