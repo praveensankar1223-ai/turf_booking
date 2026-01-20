@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import PropTypes from 'prop-types';
+import Toast from './Toast';
 
 function Login({ onLogin }) {
   const [isSignUp, setIsSignUp] = useState(true);
@@ -8,7 +9,7 @@ function Login({ onLogin }) {
     password: '',
     name: ''
   });
-  const [error, setError] = useState('');
+  const [toast, setToast] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
 
   const handleInputChange = (e) => {
@@ -16,23 +17,23 @@ function Login({ onLogin }) {
       ...formData,
       [e.target.name]: e.target.value
     });
-    setError('');
+    setToast(null);
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsLoading(true);
-    setError('');
+    setToast(null);
 
     // Basic validation
     if (!formData.email || !formData.password) {
-      setError('Please fill in all fields');
+      setToast({ message: 'Please fill in all fields', type: 'error' });
       setIsLoading(false);
       return;
     }
 
     if (isSignUp && !formData.name) {
-      setError('Please enter your name');
+      setToast({ message: 'Please enter your name', type: 'error' });
       setIsLoading(false);
       return;
     }
@@ -43,20 +44,35 @@ function Login({ onLogin }) {
         name: formData.name || formData.email.split('@')[0],
         email: formData.email
       };
-      localStorage.setItem('turfUser', JSON.stringify(user));
-      onLogin(user);
-      setIsLoading(false);
+      setToast({ 
+        message: `Welcome ${user.name}! Login successful.`, 
+        type: 'success' 
+      });
+      setTimeout(() => {
+        localStorage.setItem('turfUser', JSON.stringify(user));
+        onLogin(user);
+        setIsLoading(false);
+      }, 1000);
     }, 1000);
   };
 
   const toggleMode = () => {
     setIsSignUp(!isSignUp);
-    setError('');
+    setToast(null);
     setFormData({ email: '', password: '', name: '' });
   };
 
   return (
     <div className="split-login-container">
+      {/* Toast Notifications */}
+      {toast && (
+        <Toast 
+          message={toast.message} 
+          type={toast.type} 
+          onClose={() => setToast(null)}
+        />
+      )}
+      
       {/* Decorative Shapes */}
       <div className="deco-shape deco-yellow"></div>
       <div className="deco-shape deco-red"></div>
@@ -181,8 +197,6 @@ function Login({ onLogin }) {
               {!isSignUp && (
                 <a href="#" className="forgot-link">Forgot your password?</a>
               )}
-
-              {error && <div className="split-error">{error}</div>}
 
               <button type="submit" className="submit-btn-split" disabled={isLoading}>
                 {isLoading ? 'Loading...' : (isSignUp ? 'SIGN UP' : 'SIGN IN')}

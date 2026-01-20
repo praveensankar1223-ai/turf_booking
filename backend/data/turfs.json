@@ -1,0 +1,72 @@
+[
+  {
+    "_id": "mkl4w338t0qr3xnpmk",
+    "name": "Champions Arena",
+    "type": "Football",
+    "location": "Sector 18, Noida",
+    "pricePerHour": 1500,
+    "description": "Professional grade football turf with floodlights",
+    "isAvailable": true,
+    "createdAt": "2026-01-19T12:21:01.988Z"
+  },
+  {
+    "_id": "mkl4w33afu5rmilbck",
+    "name": "Cricket Masters Ground",
+    "type": "Cricket",
+    "location": "Indirapuram, Ghaziabad",
+    "pricePerHour": 2000,
+    "description": "Full-size cricket ground with professional pitch",
+    "isAvailable": true,
+    "createdAt": "2026-01-19T12:21:01.990Z"
+  },
+  {
+    "_id": "mkl4w33arixck9ycism",
+    "name": "Hoops Central",
+    "type": "Basketball",
+    "location": "Connaught Place, Delhi",
+    "pricePerHour": 1000,
+    "description": "Indoor basketball court with AC",
+    "isAvailable": true,
+    "createdAt": "2026-01-19T12:21:01.990Z"
+  },
+  {
+    "_id": "mkl4w33asg4kouv1kg9",
+    "name": "Tennis Pro Court",
+    "type": "Tennis",
+    "location": "South Extension, Delhi",
+    "pricePerHour": 800,
+    "description": "Clay court with coaching available",
+    "isAvailable": true,
+    "createdAt": "2026-01-19T12:21:01.990Z"
+  },
+  {
+    "_id": "mkl4w33ax80v1hyiqz",
+    "name": "Smash Zone",
+    "type": "Badminton",
+    "location": "Dwarka, Delhi",
+    "pricePerHour": 600,
+    "description": "4 indoor badminton courts with wooden flooring",
+    "isAvailable": true,
+    "createdAt": "2026-01-19T12:21:01.990Z"
+  },
+  {
+    "_id": "mkl4w33a4u6vf8ie425",
+    "name": "MultiSport Complex",
+    "type": "Multi-Sport",
+    "location": "Greater Kailash, Delhi",
+    "pricePerHour": 1800,
+    "description": "Versatile sports facility for various games",
+    "isAvailable": true,
+    "createdAt": "2026-01-19T12:21:01.990Z"
+  },
+  {
+    "_id": "mkl6hu1742uvj1v5rk9",
+    "isAvailable": true,
+    "name": "New Test Turf",
+    "description": "Testing add turf",
+    "type": "Football",
+    "location": "Test Location",
+    "pricePerHour": 800,
+    "createdAt": "2026-01-19T13:05:56.299Z"
+  }
+]
