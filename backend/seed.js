@@ -56,6 +56,30 @@ const sampleTurfs = [
     pricePerHour: 1200,
     description: 'Large arena suitable for football, cricket, and other sports',
     isAvailable: true
+  },
+  {
+    name: 'Urban Skaters Turf',
+    type: 'Skating',
+    location: 'Riverside Park',
+    pricePerHour: 850,
+    description: 'Outdoor skating rink with safety padding and coaching',
+    isAvailable: true
+  },
+  {
+    name: 'Elite Cricket Academy Turf',
+    type: 'Cricket',
+    location: 'West Town Sports Cluster',
+    pricePerHour: 1800,
+    description: 'Indoor cricket facility with all-weather pitch and nets',
+    isAvailable: true
+  },
+  {
+    name: 'Vintage Volleyball Court',
+    type: 'Volleyball',
+    location: 'Beachside Arena',
+    pricePerHour: 700,
+    description: 'Sand volleyball court with lighting and referee booth',
+    isAvailable: true
   }
 ];
 

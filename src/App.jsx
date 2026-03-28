@@ -37,11 +37,11 @@ function App() {
         <header className="header">
           <div className="header-content">
             <div>
-              <h1>🏟️ TurfMaster</h1>
+              <h1><i className="fa-solid fa-futbol"></i> TurfMaster</h1>
               <p className="subtitle">Premium Sports Turf Booking System</p>
             </div>
             <div className="user-info">
-              <span className="welcome-text">👋 Welcome, {user.name}!</span>
+              <span className="welcome-text"><i className="fa-solid fa-user"></i> Welcome, {user.name}!</span>
               <button className="logout-btn" onClick={handleLogout}>
                 🚪 Logout
               </button>
@@ -55,21 +55,21 @@ function App() {
             className={activeTab === 'book' ? 'active' : ''}
             onClick={() => setActiveTab('book')}
           >
-            🏟️ Book Turf
+            <i className="fa-solid fa-futbol"></i> Book Turf
           </Link>
           <Link 
             to="/my-bookings" 
             className={activeTab === 'bookings' ? 'active' : ''}
             onClick={() => setActiveTab('bookings')}
           >
-            📋 My Bookings
+            <i className="fa-solid fa-list-check"></i> My Bookings
           </Link>
           <Link 
             to="/admin" 
             className={activeTab === 'admin' ? 'active' : ''}
             onClick={() => setActiveTab('admin')}
           >
-            ⚙️ Admin Panel
+            <i className="fa-solid fa-gear"></i> Admin Panel
           </Link>
         </nav>
 

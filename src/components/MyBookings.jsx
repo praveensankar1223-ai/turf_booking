@@ -11,16 +11,39 @@ function MyBookings() {
 
   useEffect(() => {
     fetchBookings();
+
+    const handleBookingsUpdated = () => fetchBookings();
+    window.addEventListener('bookingsUpdated', handleBookingsUpdated);
+
+    return () => {
+      window.removeEventListener('bookingsUpdated', handleBookingsUpdated);
+    };
   }, []);
+
+  const getLocalBookings = () => {
+    try {
+      return JSON.parse(localStorage.getItem('localBookings') || '[]');
+    } catch {
+      return [];
+    }
+  };
+
+  const saveLocalBookings = (bookings) => {
+    localStorage.setItem('localBookings', JSON.stringify(bookings));
+  };
 
   const fetchBookings = async () => {
     try {
       const response = await axios.get(`${API_URL}/bookings`);
-      setBookings(response.data);
+      const localBookings = getLocalBookings();
+      const merged = [...localBookings, ...(Array.isArray(response.data) ? response.data : [])];
+      setBookings(merged);
       setLoading(false);
     } catch (error) {
       console.error('Error fetching bookings:', error);
-      setMessage({ type: 'error', text: 'Failed to load bookings' });
+      const localBookings = getLocalBookings();
+      setBookings(localBookings);
+      setMessage({ type: 'error', text: 'Failed to load bookings from server; showing local bookings.' });
       setLoading(false);
     }
   };
@@ -36,7 +59,15 @@ function MyBookings() {
       fetchBookings();
       setTimeout(() => setMessage({ type: '', text: '' }), 3000);
     } catch (error) {
-      setMessage({ type: 'error', text: 'Failed to cancel booking' });
+      console.warn('Cancel API failed, updating local booking status', error);
+      const localBookings = getLocalBookings();
+      const updated = localBookings.map((b) =>
+        b._id === bookingId ? { ...b, status: 'cancelled' } : b
+      );
+      saveLocalBookings(updated);
+      setBookings(updated);
+      setMessage({ type: 'success', text: 'Booking cancelled locally (offline mode).' });
+      setTimeout(() => setMessage({ type: '', text: '' }), 3000);
     }
   };
 

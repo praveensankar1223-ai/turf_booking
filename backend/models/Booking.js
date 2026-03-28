@@ -2,8 +2,7 @@ import mongoose from 'mongoose';
 
 const bookingSchema = new mongoose.Schema({
   turfId: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'Turf',
+    type: String,
     required: true
   },
   turfName: {

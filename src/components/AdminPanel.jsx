@@ -3,7 +3,21 @@ import axios from 'axios';
 
 const API_URL = 'http://localhost:5000/api';
 
-function AdminPanel() {
+const getLocalTurfs = () => {
+  try {
+    return JSON.parse(localStorage.getItem('localTurfs') || '[]');
+  } catch {
+    return [];
+  }
+};
+
+const saveLocalTurfs = (turfs) => {
+  localStorage.setItem('localTurfs', JSON.stringify(turfs));
+};
+
+const generateId = () => Date.now().toString(36) + Math.random().toString(36).substring(2);
+
+function AdminPanel () {
   const [turfs, setTurfs] = useState([]);
   const [bookings, setBookings] = useState([]);
   const [showModal, setShowModal] = useState(false);
@@ -28,9 +42,15 @@ function AdminPanel() {
   const fetchTurfs = async () => {
     try {
       const response = await axios.get(`${API_URL}/turfs`);
-      setTurfs(response.data);
+      const apiTurfs = Array.isArray(response.data) ? response.data : [];
+      const localTurfs = getLocalTurfs();
+      const mergedTurfs = [...localTurfs, ...apiTurfs.filter((t) => !localTurfs.some((lt) => lt._id === t._id))];
+      setTurfs(mergedTurfs.length > 0 ? mergedTurfs : localTurfs);
+      saveLocalTurfs(mergedTurfs);
     } catch (error) {
       console.error('Error fetching turfs:', error);
+      const localTurfs = getLocalTurfs();
+      setTurfs(localTurfs);
     }
   };
 
@@ -79,9 +99,17 @@ function AdminPanel() {
       await axios.delete(`${API_URL}/turfs/${turfId}`);
       setMessage({ type: 'success', text: 'Turf deleted successfully' });
       fetchTurfs();
+      window.dispatchEvent(new Event('turfsUpdated'));
       setTimeout(() => setMessage({ type: '', text: '' }), 3000);
     } catch (error) {
-      setMessage({ type: 'error', text: 'Failed to delete turf' });
+      console.warn('Delete turf API failed, updating local data', error);
+      const localTurfs = getLocalTurfs();
+      const updatedTurfs = localTurfs.filter((t) => t._id !== turfId);
+      saveLocalTurfs(updatedTurfs);
+      setTurfs(updatedTurfs);
+      setMessage({ type: 'success', text: 'Turf deleted locally (offline mode).' });
+      window.dispatchEvent(new Event('turfsUpdated'));
+      setTimeout(() => setMessage({ type: '', text: '' }), 3000);
     }
   };
 
@@ -95,21 +123,49 @@ function AdminPanel() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
+    const payload = {
+      ...turfData,
+      pricePerHour: Number(turfData.pricePerHour),
+    };
+
     try {
       if (editMode) {
-        await axios.put(`${API_URL}/turfs/${currentTurf._id}`, turfData);
+        await axios.put(`${API_URL}/turfs/${currentTurf._id}`, payload);
         setMessage({ type: 'success', text: 'Turf updated successfully' });
       } else {
-        await axios.post(`${API_URL}/turfs`, turfData);
+        await axios.post(`${API_URL}/turfs`, payload);
         setMessage({ type: 'success', text: 'Turf added successfully' });
       }
-      
+
       setShowModal(false);
       fetchTurfs();
+      window.dispatchEvent(new Event('turfsUpdated'));
       setTimeout(() => setMessage({ type: '', text: '' }), 3000);
     } catch (error) {
-      setMessage({ type: 'error', text: 'Failed to save turf' });
+      console.warn('Save turf API failed, using local storage', error);
+      const localTurfs = getLocalTurfs();
+
+      if (editMode) {
+        const updatedTurfs = localTurfs.map((t) =>
+          t._id === currentTurf._id
+            ? { ...t, ...payload, _id: t._id }
+            : t
+        );
+        saveLocalTurfs(updatedTurfs);
+        setTurfs(updatedTurfs);
+        setMessage({ type: 'success', text: 'Turf updated locally (offline mode).' });
+      } else {
+        const newTurf = { _id: generateId(), ...payload, isAvailable: true };
+        const updatedTurfs = [...localTurfs, newTurf];
+        saveLocalTurfs(updatedTurfs);
+        setTurfs(updatedTurfs);
+        setMessage({ type: 'success', text: 'Turf added locally (offline mode).' });
+      }
+
+      setShowModal(false);
+      window.dispatchEvent(new Event('turfsUpdated'));
+      setTimeout(() => setMessage({ type: '', text: '' }), 3000);
     }
   };
 
